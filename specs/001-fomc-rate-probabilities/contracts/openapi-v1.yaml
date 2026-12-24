@@ -1,0 +1,574 @@
+openapi: 3.1.0
+info:
+  title: fedy Read-Only API
+  version: 1.0.0
+  description: >-
+    Transparent, read-only public-data API for upcoming FOMC rate decision
+    probabilities (market-implied vs. statistical model), walk-forward calibration
+    scores with 95% confidence intervals and small-sample honesty notices, and
+    sharp-move market alert history. Does not trade or claim superiority over market prices.
+servers:
+  - url: /
+paths:
+  /v1/health:
+    get:
+      summary: Service and data freshness health check
+      operationId: getHealth
+      responses:
+        "200":
+          description: Service status and latest dataset timestamps
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+  /v1/events:
+    get:
+      summary: List scheduled and historical FOMC meetings
+      operationId: listEvents
+      parameters:
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [upcoming, completed, all]
+            default: all
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 200
+            default: 50
+        - name: offset
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+      responses:
+        "200":
+          description: Paginated list of FOMC meetings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EventsListResponse"
+  /v1/events/{meeting_id}:
+    get:
+      summary: Retrieve single FOMC meeting detail
+      operationId: getEvent
+      parameters:
+        - name: meeting_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Meeting metadata and latest probability comparison
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EventDetailResponse"
+        "404":
+          description: Meeting not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /v1/probabilities/current:
+    get:
+      summary: Retrieve current market and statistical probabilities for upcoming FOMC meetings
+      operationId: getCurrentProbabilities
+      responses:
+        "200":
+          description: Upcoming meeting probabilities with 95% confidence intervals
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CurrentProbabilitiesResponse"
+  /v1/probabilities/{meeting_id}/history:
+    get:
+      summary: Retrieve historical market vs. model probability series for a meeting
+      operationId: getProbabilityHistory
+      parameters:
+        - name: meeting_id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 500
+            default: 200
+      responses:
+        "200":
+          description: Chronological probability snapshots for the meeting
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProbabilityHistoryResponse"
+        "404":
+          description: Meeting not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /v1/calibration:
+    get:
+      summary: Retrieve latest walk-forward calibration comparison between model and market
+      operationId: getCalibration
+      parameters:
+        - name: horizon
+          in: query
+          required: false
+          schema:
+            type: string
+            default: T-24h
+      responses:
+        "200":
+          description: Brier score, log score, 95% CIs, reliability bins, and small-sample notice
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CalibrationResponse"
+        "404":
+          description: No calibration run found for requested horizon
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /v1/alerts:
+    get:
+      summary: List recorded sharp-move market alert events
+      operationId: listAlerts
+      parameters:
+        - name: meeting_id
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 200
+            default: 50
+      responses:
+        "200":
+          description: Chronological sharp-move alerts (no secrets or raw webhook URLs)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AlertsResponse"
+
+components:
+  schemas:
+    OutcomeProbs:
+      type: object
+      additionalProperties: false
+      required: [cut, hold, raise]
+      properties:
+        cut:
+          type: number
+          minimum: 0.0
+          maximum: 1.0
+        hold:
+          type: number
+          minimum: 0.0
+          maximum: 1.0
+        raise:
+          type: number
+          minimum: 0.0
+          maximum: 1.0
+    ConfidenceInterval:
+      type: object
+      additionalProperties: false
+      required: [low, high]
+      properties:
+        low:
+          type: number
+        high:
+          type: number
+    OutcomeIntervals:
+      type: object
+      additionalProperties: false
+      required: [cut, hold, raise]
+      properties:
+        cut:
+          $ref: "#/components/schemas/ConfidenceInterval"
+        hold:
+          $ref: "#/components/schemas/ConfidenceInterval"
+        raise:
+          $ref: "#/components/schemas/ConfidenceInterval"
+    FOMCMeetingItem:
+      type: object
+      additionalProperties: false
+      required:
+        - meeting_id
+        - meeting_date
+        - decision_timestamp
+        - status
+        - is_scheduled
+        - prior_lower_bps
+        - prior_upper_bps
+      properties:
+        meeting_id:
+          type: string
+        meeting_date:
+          type: string
+          format: date
+        decision_timestamp:
+          type: string
+          format: date-time
+        status:
+          type: string
+          enum: [upcoming, completed]
+        is_scheduled:
+          type: boolean
+        prior_lower_bps:
+          type: integer
+        prior_upper_bps:
+          type: integer
+        realized_lower_bps:
+          type: [integer, "null"]
+        realized_upper_bps:
+          type: [integer, "null"]
+        realized_outcome:
+          type: [string, "null"]
+          enum: [cut, hold, raise, null]
+    MarketView:
+      type: object
+      additionalProperties: false
+      required: [source, captured_at, probabilities, coverage_status, raw_probability_sum]
+      properties:
+        source:
+          type: string
+        captured_at:
+          type: string
+          format: date-time
+        probabilities:
+          $ref: "#/components/schemas/OutcomeProbs"
+        coverage_status:
+          type: string
+          enum: [complete, partial, stale, missing]
+        raw_probability_sum:
+          type: number
+    ModelView:
+      type: object
+      additionalProperties: false
+      required:
+        - as_of
+        - probabilities
+        - confidence_intervals_95
+        - macro_only_probabilities
+        - model_version
+        - feature_freshness_status
+      properties:
+        as_of:
+          type: string
+          format: date-time
+        probabilities:
+          $ref: "#/components/schemas/OutcomeProbs"
+        confidence_intervals_95:
+          $ref: "#/components/schemas/OutcomeIntervals"
+        macro_only_probabilities:
+          $ref: "#/components/schemas/OutcomeProbs"
+        model_version:
+          type: string
+        feature_freshness_status:
+          type: string
+          enum: [fresh, partial_stale, market_missing]
+    MeetingProbabilityEntry:
+      type: object
+      additionalProperties: false
+      required: [meeting, model]
+      properties:
+        meeting:
+          $ref: "#/components/schemas/FOMCMeetingItem"
+        market:
+          oneOf:
+            - $ref: "#/components/schemas/MarketView"
+            - type: "null"
+        model:
+          $ref: "#/components/schemas/ModelView"
+    HealthResponse:
+      type: object
+      additionalProperties: false
+      required: [status, read_only, sqlite_journal_mode, disclaimer]
+      properties:
+        status:
+          type: string
+          enum: [ok, degraded]
+        read_only:
+          type: boolean
+        sqlite_journal_mode:
+          type: string
+        last_market_capture_at:
+          type: [string, "null"]
+          format: date-time
+        last_macro_published_at:
+          type: [string, "null"]
+          format: date-time
+        last_calibration_at:
+          type: [string, "null"]
+          format: date-time
+        disclaimer:
+          type: string
+    EventsListResponse:
+      type: object
+      additionalProperties: false
+      required: [total, limit, offset, items]
+      properties:
+        total:
+          type: integer
+        limit:
+          type: integer
+        offset:
+          type: integer
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/FOMCMeetingItem"
+    EventDetailResponse:
+      type: object
+      additionalProperties: false
+      required: [meeting, disclaimer]
+      properties:
+        meeting:
+          $ref: "#/components/schemas/FOMCMeetingItem"
+        market:
+          oneOf:
+            - $ref: "#/components/schemas/MarketView"
+            - type: "null"
+        model:
+          oneOf:
+            - $ref: "#/components/schemas/ModelView"
+            - type: "null"
+        disclaimer:
+          type: string
+    CurrentProbabilitiesResponse:
+      type: object
+      additionalProperties: false
+      required: [generated_at, meetings, disclaimer]
+      properties:
+        generated_at:
+          type: string
+          format: date-time
+        meetings:
+          type: array
+          items:
+            $ref: "#/components/schemas/MeetingProbabilityEntry"
+        disclaimer:
+          type: string
+    HistoryPoint:
+      type: object
+      additionalProperties: false
+      required: [as_of, model_probabilities, model_ci_95]
+      properties:
+        as_of:
+          type: string
+          format: date-time
+        market_probabilities:
+          oneOf:
+            - $ref: "#/components/schemas/OutcomeProbs"
+            - type: "null"
+        model_probabilities:
+          $ref: "#/components/schemas/OutcomeProbs"
+        model_ci_95:
+          $ref: "#/components/schemas/OutcomeIntervals"
+    ProbabilityHistoryResponse:
+      type: object
+      additionalProperties: false
+      required: [meeting, points]
+      properties:
+        meeting:
+          $ref: "#/components/schemas/FOMCMeetingItem"
+        points:
+          type: array
+          items:
+            $ref: "#/components/schemas/HistoryPoint"
+    ScoreWithCI:
+      type: object
+      additionalProperties: false
+      required: [value, ci_95]
+      properties:
+        value:
+          type: number
+        ci_95:
+          $ref: "#/components/schemas/ConfidenceInterval"
+    CalibrationBinItem:
+      type: object
+      additionalProperties: false
+      required: [bin_label, count, mean_predicted, observed_frequency, ci_95]
+      properties:
+        bin_label:
+          type: string
+        count:
+          type: integer
+        mean_predicted:
+          type: number
+        observed_frequency:
+          type: number
+        ci_95:
+          $ref: "#/components/schemas/ConfidenceInterval"
+    CalibrationMeetingItem:
+      type: object
+      additionalProperties: false
+      required:
+        - meeting_id
+        - meeting_date
+        - realized_outcome
+        - model_probabilities
+        - market_probabilities
+        - model_brier
+        - market_brier
+        - model_log_score
+        - market_log_score
+      properties:
+        meeting_id:
+          type: string
+        meeting_date:
+          type: string
+          format: date
+        realized_outcome:
+          type: string
+          enum: [cut, hold, raise]
+        model_probabilities:
+          $ref: "#/components/schemas/OutcomeProbs"
+        market_probabilities:
+          $ref: "#/components/schemas/OutcomeProbs"
+        model_brier:
+          type: number
+        market_brier:
+          type: number
+        model_log_score:
+          type: number
+        market_log_score:
+          type: number
+    CalibrationResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - run_id
+        - created_at
+        - horizon_label
+        - sample_size
+        - small_sample_threshold
+        - is_small_sample
+        - model_brier
+        - market_brier
+        - brier_diff_model_minus_market
+        - model_log_score
+        - market_log_score
+        - log_diff_model_minus_market
+        - model_bins
+        - market_bins
+        - meetings
+        - disclaimer
+      properties:
+        run_id:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        horizon_label:
+          type: string
+        sample_size:
+          type: integer
+        small_sample_threshold:
+          type: integer
+        is_small_sample:
+          type: boolean
+        small_sample_notice:
+          type: [string, "null"]
+        model_brier:
+          $ref: "#/components/schemas/ScoreWithCI"
+        market_brier:
+          $ref: "#/components/schemas/ScoreWithCI"
+        brier_diff_model_minus_market:
+          $ref: "#/components/schemas/ScoreWithCI"
+        model_log_score:
+          $ref: "#/components/schemas/ScoreWithCI"
+        market_log_score:
+          $ref: "#/components/schemas/ScoreWithCI"
+        log_diff_model_minus_market:
+          $ref: "#/components/schemas/ScoreWithCI"
+        model_bins:
+          type: array
+          items:
+            $ref: "#/components/schemas/CalibrationBinItem"
+        market_bins:
+          type: array
+          items:
+            $ref: "#/components/schemas/CalibrationBinItem"
+        meetings:
+          type: array
+          items:
+            $ref: "#/components/schemas/CalibrationMeetingItem"
+        disclaimer:
+          type: string
+    AlertItem:
+      type: object
+      additionalProperties: false
+      required:
+        - alert_id
+        - meeting_id
+        - outcome
+        - prior_probability
+        - current_probability
+        - delta
+        - threshold_pp
+        - lookback_hours
+        - detected_at
+        - delivery_status
+      properties:
+        alert_id:
+          type: string
+        meeting_id:
+          type: string
+        outcome:
+          type: string
+          enum: [cut, hold, raise]
+        prior_probability:
+          type: number
+        current_probability:
+          type: number
+        delta:
+          type: number
+        threshold_pp:
+          type: number
+        lookback_hours:
+          type: integer
+        detected_at:
+          type: string
+          format: date-time
+        delivery_status:
+          type: string
+          enum: [sent, failed, skipped_unconfigured]
+    AlertsResponse:
+      type: object
+      additionalProperties: false
+      required: [count, items]
+      properties:
+        count:
+          type: integer
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/AlertItem"
+    ErrorResponse:
+      type: object
+      additionalProperties: false
+      required: [detail]
+      properties:
+        detail:
+          type: string
