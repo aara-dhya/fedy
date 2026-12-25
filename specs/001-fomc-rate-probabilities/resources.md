@@ -11,7 +11,7 @@ Maps all tasks (`T001`–`T051`) in [tasks.md](./tasks.md) to the most relevant 
 
 | Tasks | Topic | Tier | Resource |
 | :--- | :--- | :--- | :--- |
-| **T001** | `src/` project layout | **Video** | [ArjanCodes (YouTube)](https://www.youtube.com/@ArjanCodes) — *Python Project Structure & Best Practices*, [Python Packaging Guide: `src` vs `flat` Layout](https://packaging.python.org/en/latest/discussions/src-layout-vs-flat-layout/), [Real Python: Python Project Structure](https://realpython.com/python-application-layouts/) |
+| **T001** | `src/` project layout | **Video** | [ArjanCodes (YouTube)](https://www.youtube.com/watch?v=Af6Zr0tNNdE) — *Python Project Structure & Best Practices*, [Python Packaging Guide: `src` vs `flat` Layout](https://packaging.python.org/en/latest/discussions/src-layout-vs-flat-layout/), [Real Python: Python Project Structure](https://realpython.com/python-application-layouts/) |
 | **T002** | `pyproject.toml`, `ruff`, `mypy --strict`, `pytest` | **Guide** | [Python Packaging Guide: `pyproject.toml`](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/), [Ruff Docs](https://docs.astral.sh/ruff/), [mypy Strict Mode](https://mypy.readthedocs.io/en/stable/command_line.html#cmdoption-mypy-strict) |
 | **T003** | `.gitignore` & secret hygiene | **Guide** | [GitHub: Ignoring files](https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files) & [OWASP Secrets Management](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html) |
 | **T004** | Offline deterministic fixtures | **Video** | [Corey Schafer (YouTube)](https://www.youtube.com/@coreyms) — *Python Unit Testing / pytest Fixtures* & [pytest Fixtures Docs](https://docs.pytest.org/en/stable/how-to/fixtures.html) |
