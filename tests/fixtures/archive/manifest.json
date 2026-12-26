@@ -1,0 +1,41 @@
+{
+  "metadata": {
+    "synthetic": true,
+    "description": "SHA-256 manifest matching ArchiveBatchManifest for tests/fixtures/archive/.",
+    "schema_version": "1.0.0"
+  },
+  "batches": [
+    {
+      "batch_id": "kalshi-20261220T000000Z-fx000001",
+      "source": "kalshi",
+      "fetched_at": "2026-12-20T00:00:00Z",
+      "relative_path": "kalshi/2026/12/20261220T000000Z_fx000001.json.gz",
+      "sha256": "1bc8cf44e973d8f98dda898bd0f473a69097ac77e1472163692023fa5973e53a",
+      "record_count": 20
+    },
+    {
+      "batch_id": "treasury_yields-20261220T000000Z-fx000002",
+      "source": "treasury_yields",
+      "fetched_at": "2026-12-20T00:00:00Z",
+      "relative_path": "treasury_yields/2026/12/20261220T000000Z_fx000002.json.gz",
+      "sha256": "bca08c294af8bfda88196043b2df3ea9045a92c5d740fc021f0e18c4b933b7e4",
+      "record_count": 63
+    },
+    {
+      "batch_id": "macro_cpi-20261220T000000Z-fx000003",
+      "source": "macro_cpi",
+      "fetched_at": "2026-12-20T00:00:00Z",
+      "relative_path": "macro_cpi/2026/12/20261220T000000Z_fx000003.json.gz",
+      "sha256": "7ab2239acc012da56d6f70a6f5294943f16152e399b7c54a1f522b2634c3f46c",
+      "record_count": 56
+    },
+    {
+      "batch_id": "macro_jobs-20261220T000000Z-fx000004",
+      "source": "macro_jobs",
+      "fetched_at": "2026-12-20T00:00:00Z",
+      "relative_path": "macro_jobs/2026/12/20261220T000000Z_fx000004.json.gz",
+      "sha256": "794685aca6355376a178fb44e18ae81b9ce3d9c2e06d46a78bf428276c0ef258",
+      "record_count": 28
+    }
+  ]
+}

@@ -28,7 +28,7 @@ description: "Executable task list for FOMC Rate Decision Probabilities & Calibr
 - [ ] T001 Create project directory layout (`src/fedy/...`, `tests/...`) per `plan.md`
 - [ ] T002 Create `pyproject.toml` with Python 3.11+ requirement, runtime dependencies (`fastapi`, `uvicorn`, `pydantic>=2`, `pydantic-settings`, `httpx`, `scikit-learn`, `statsmodels`, `numpy`, `jinja2`), and strict `ruff`, `mypy --strict`, and `pytest` configuration
 - [ ] T003 [P] Create `.gitignore` blocking `.env*`, credential/key files, `*.sqlite*`, `data/`, and `dist/` artifacts per Constitution Principle I
-- [ ] T004 [P] Create offline deterministic test fixtures (synthetic FOMC calendar, market contract JSON payloads, macro vintage JSON/CSV payloads, and gzipped archive samples) under `tests/fixtures/`
+- [X] T004 [P] Create offline deterministic test fixtures (synthetic FOMC calendar, market contract JSON payloads, macro vintage JSON/CSV payloads, and gzipped archive samples) under `tests/fixtures/`
 
 ---
 

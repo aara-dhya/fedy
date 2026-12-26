@@ -1,0 +1,367 @@
+{
+  "metadata": {
+    "synthetic": true,
+    "description": "Deterministic offline prediction-market payloads and normalized snapshots for fedy tests.",
+    "schema_version": "1.0.0",
+    "missing_market_meeting_ids": [
+      "fomc-2027-03-17"
+    ]
+  },
+  "contract_payloads": [
+    {
+      "case": "kalshi_relative_bps_overround",
+      "source": "kalshi",
+      "meeting_id": "fomc-2027-01-27",
+      "captured_at": "2026-12-26T11:00:00Z",
+      "prior_lower_bps": 425,
+      "prior_upper_bps": 450,
+      "brackets": [
+        {
+          "label": "-50 bps",
+          "delta_bps": -50,
+          "probability": 0.12
+        },
+        {
+          "label": "-25 bps",
+          "delta_bps": -25,
+          "probability": 0.37
+        },
+        {
+          "label": "0 bps",
+          "delta_bps": 0,
+          "probability": 0.49
+        },
+        {
+          "label": "+25 bps",
+          "delta_bps": 25,
+          "probability": 0.06
+        }
+      ],
+      "expected": {
+        "raw_probability_sum": 1.04,
+        "coverage_status": "complete",
+        "p_cut": 0.471154,
+        "p_hold": 0.471154,
+        "p_raise": 0.057692
+      }
+    },
+    {
+      "case": "polymarket_absolute_ranges_complete",
+      "source": "polymarket",
+      "meeting_id": "fomc-2027-01-27",
+      "captured_at": "2026-12-26T11:05:00Z",
+      "prior_lower_bps": 425,
+      "prior_upper_bps": 450,
+      "brackets": [
+        {
+          "label": "3.75%-4.00%",
+          "lower_bps": 375,
+          "upper_bps": 400,
+          "probability": 0.1
+        },
+        {
+          "label": "4.00%-4.25%",
+          "lower_bps": 400,
+          "upper_bps": 425,
+          "probability": 0.35
+        },
+        {
+          "label": "4.25%-4.50%",
+          "lower_bps": 425,
+          "upper_bps": 450,
+          "probability": 0.5
+        },
+        {
+          "label": "4.50%-4.75%",
+          "lower_bps": 450,
+          "upper_bps": 475,
+          "probability": 0.05
+        }
+      ],
+      "expected": {
+        "raw_probability_sum": 1.0,
+        "coverage_status": "complete",
+        "p_cut": 0.45,
+        "p_hold": 0.5,
+        "p_raise": 0.05
+      }
+    },
+    {
+      "case": "polymarket_partial_missing_raise_bracket",
+      "source": "polymarket",
+      "meeting_id": "fomc-2024-09-18",
+      "captured_at": "2024-09-17T18:00:00Z",
+      "prior_lower_bps": 525,
+      "prior_upper_bps": 550,
+      "brackets": [
+        {
+          "label": "4.75%-5.00%",
+          "lower_bps": 475,
+          "upper_bps": 500,
+          "probability": 0.48
+        },
+        {
+          "label": "5.00%-5.25%",
+          "lower_bps": 500,
+          "upper_bps": 525,
+          "probability": 0.24
+        },
+        {
+          "label": "5.25%-5.50%",
+          "lower_bps": 525,
+          "upper_bps": 550,
+          "probability": 0.25
+        }
+      ],
+      "expected": {
+        "raw_probability_sum": 0.97,
+        "coverage_status": "partial",
+        "p_cut": 0.742268,
+        "p_hold": 0.257732,
+        "p_raise": 0.0
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "snapshot_id": "kalshi-fomc-2023-02-01-20230131T190000Z",
+      "meeting_id": "fomc-2023-02-01",
+      "source": "kalshi",
+      "captured_at": "2023-01-31T19:00:00Z",
+      "p_cut": 0.02,
+      "p_hold": 0.1,
+      "p_raise": 0.88,
+      "raw_probability_sum": 1.0,
+      "coverage_status": "complete",
+      "archive_batch_id": "kalshi-20261220T000000Z-fx000001"
+    },
+    {
+      "snapshot_id": "kalshi-fomc-2023-03-22-20230321T180000Z",
+      "meeting_id": "fomc-2023-03-22",
+      "source": "kalshi",
+      "captured_at": "2023-03-21T18:00:00Z",
+      "p_cut": 0.04,
+      "p_hold": 0.22,
+      "p_raise": 0.74,
+      "raw_probability_sum": 1.0,
+      "coverage_status": "complete",
+      "archive_batch_id": "kalshi-20261220T000000Z-fx000001"
+    },
+    {
+      "snapshot_id": "kalshi-fomc-2023-05-03-20230502T180000Z",
+      "meeting_id": "fomc-2023-05-03",
+      "source": "kalshi",
+      "captured_at": "2023-05-02T18:00:00Z",
+      "p_cut": 0.03,
+      "p_hold": 0.17,
+      "p_raise": 0.8,
+      "raw_probability_sum": 1.0,
+      "coverage_status": "complete",
+      "archive_batch_id": "kalshi-20261220T000000Z-fx000001"
+    },
+    {
+      "snapshot_id": "kalshi-fomc-2023-06-14-20230613T180000Z",
+      "meeting_id": "fomc-2023-06-14",
+      "source": "kalshi",
+      "captured_at": "2023-06-13T18:00:00Z",
+      "p_cut": 0.05,
+      "p_hold": 0.78,
+      "p_raise": 0.17,
+      "raw_probability_sum": 1.0,
+      "coverage_status": "complete",
+      "archive_batch_id": "kalshi-20261220T000000Z-fx000001"
+    },
+    {
+      "snapshot_id": "kalshi-fomc-2023-07-26-20230725T180000Z",
+      "meeting_id": "fomc-2023-07-26",
+      "source": "kalshi",
+      "captured_at": "2023-07-25T18:00:00Z",
+      "p_cut": 0.02,
+      "p_hold": 0.13,
+      "p_raise": 0.85,
+      "raw_probability_sum": 1.0,
+      "coverage_status": "complete",
+      "archive_batch_id": "kalshi-20261220T000000Z-fx000001"
+    },
+    {
+      "snapshot_id": "kalshi-fomc-2023-09-20-20230919T180000Z",
+      "meeting_id": "fomc-2023-09-20",
+      "source": "kalshi",
+      "captured_at": "2023-09-19T18:00:00Z",
+      "p_cut": 0.04,
+      "p_hold": 0.84,
+      "p_raise": 0.12,
+      "raw_probability_sum": 1.0,
+      "coverage_status": "complete",
+      "archive_batch_id": "kalshi-20261220T000000Z-fx000001"
+    },
+    {
+      "snapshot_id": "kalshi-fomc-2023-11-01-20231031T180000Z",
+      "meeting_id": "fomc-2023-11-01",
+      "source": "kalshi",
+      "captured_at": "2023-10-31T18:00:00Z",
+      "p_cut": 0.05,
+      "p_hold": 0.86,
+      "p_raise": 0.09,
+      "raw_probability_sum": 1.0,
+      "coverage_status": "complete",
+      "archive_batch_id": "kalshi-20261220T000000Z-fx000001"
+    },
+    {
+      "snapshot_id": "kalshi-fomc-2023-12-13-20231212T190000Z",
+      "meeting_id": "fomc-2023-12-13",
+      "source": "kalshi",
+      "captured_at": "2023-12-12T19:00:00Z",
+      "p_cut": 0.08,
+      "p_hold": 0.87,
+      "p_raise": 0.05,
+      "raw_probability_sum": 1.0,
+      "coverage_status": "complete",
+      "archive_batch_id": "kalshi-20261220T000000Z-fx000001"
+    },
+    {
+      "snapshot_id": "kalshi-fomc-2024-01-31-20240130T190000Z",
+      "meeting_id": "fomc-2024-01-31",
+      "source": "kalshi",
+      "captured_at": "2024-01-30T19:00:00Z",
+      "p_cut": 0.12,
+      "p_hold": 0.84,
+      "p_raise": 0.04,
+      "raw_probability_sum": 1.0,
+      "coverage_status": "complete",
+      "archive_batch_id": "kalshi-20261220T000000Z-fx000001"
+    },
+    {
+      "snapshot_id": "kalshi-fomc-2024-03-20-20240319T180000Z",
+      "meeting_id": "fomc-2024-03-20",
+      "source": "kalshi",
+      "captured_at": "2024-03-19T18:00:00Z",
+      "p_cut": 0.1,
+      "p_hold": 0.86,
+      "p_raise": 0.04,
+      "raw_probability_sum": 1.0,
+      "coverage_status": "complete",
+      "archive_batch_id": "kalshi-20261220T000000Z-fx000001"
+    },
+    {
+      "snapshot_id": "kalshi-fomc-2024-05-01-20240430T180000Z",
+      "meeting_id": "fomc-2024-05-01",
+      "source": "kalshi",
+      "captured_at": "2024-04-30T18:00:00Z",
+      "p_cut": 0.07,
+      "p_hold": 0.89,
+      "p_raise": 0.04,
+      "raw_probability_sum": 1.0,
+      "coverage_status": "complete",
+      "archive_batch_id": "kalshi-20261220T000000Z-fx000001"
+    },
+    {
+      "snapshot_id": "kalshi-fomc-2024-06-12-20240611T180000Z",
+      "meeting_id": "fomc-2024-06-12",
+      "source": "kalshi",
+      "captured_at": "2024-06-11T18:00:00Z",
+      "p_cut": 0.11,
+      "p_hold": 0.86,
+      "p_raise": 0.03,
+      "raw_probability_sum": 1.0,
+      "coverage_status": "complete",
+      "archive_batch_id": "kalshi-20261220T000000Z-fx000001"
+    },
+    {
+      "snapshot_id": "kalshi-fomc-2024-07-31-20240730T180000Z",
+      "meeting_id": "fomc-2024-07-31",
+      "source": "kalshi",
+      "captured_at": "2024-07-30T18:00:00Z",
+      "p_cut": 0.15,
+      "p_hold": 0.82,
+      "p_raise": 0.03,
+      "raw_probability_sum": 1.0,
+      "coverage_status": "complete",
+      "archive_batch_id": "kalshi-20261220T000000Z-fx000001"
+    },
+    {
+      "snapshot_id": "kalshi-fomc-2024-09-18-20240917T180000Z",
+      "meeting_id": "fomc-2024-09-18",
+      "source": "kalshi",
+      "captured_at": "2024-09-17T18:00:00Z",
+      "p_cut": 0.72,
+      "p_hold": 0.25,
+      "p_raise": 0.03,
+      "raw_probability_sum": 1.0,
+      "coverage_status": "complete",
+      "archive_batch_id": "kalshi-20261220T000000Z-fx000001"
+    },
+    {
+      "snapshot_id": "kalshi-fomc-2024-11-07-20241106T190000Z",
+      "meeting_id": "fomc-2024-11-07",
+      "source": "kalshi",
+      "captured_at": "2024-11-06T19:00:00Z",
+      "p_cut": 0.81,
+      "p_hold": 0.17,
+      "p_raise": 0.02,
+      "raw_probability_sum": 1.0,
+      "coverage_status": "complete",
+      "archive_batch_id": "kalshi-20261220T000000Z-fx000001"
+    },
+    {
+      "snapshot_id": "kalshi-fomc-2024-12-18-20241217T190000Z",
+      "meeting_id": "fomc-2024-12-18",
+      "source": "kalshi",
+      "captured_at": "2024-12-17T19:00:00Z",
+      "p_cut": 0.76,
+      "p_hold": 0.22,
+      "p_raise": 0.02,
+      "raw_probability_sum": 1.0,
+      "coverage_status": "complete",
+      "archive_batch_id": "kalshi-20261220T000000Z-fx000001"
+    },
+    {
+      "snapshot_id": "kalshi-fomc-2027-01-27-20261225T120000Z",
+      "meeting_id": "fomc-2027-01-27",
+      "source": "kalshi",
+      "captured_at": "2026-12-25T12:00:00Z",
+      "p_cut": 0.3,
+      "p_hold": 0.62,
+      "p_raise": 0.08,
+      "raw_probability_sum": 1.02,
+      "coverage_status": "complete",
+      "archive_batch_id": "kalshi-20261220T000000Z-fx000001"
+    },
+    {
+      "snapshot_id": "kalshi-fomc-2027-01-27-20261225T200000Z",
+      "meeting_id": "fomc-2027-01-27",
+      "source": "kalshi",
+      "captured_at": "2026-12-25T20:00:00Z",
+      "p_cut": 0.34,
+      "p_hold": 0.58,
+      "p_raise": 0.08,
+      "raw_probability_sum": 1.01,
+      "coverage_status": "complete",
+      "archive_batch_id": "kalshi-20261220T000000Z-fx000001"
+    },
+    {
+      "snapshot_id": "kalshi-fomc-2027-01-27-20261226T080000Z",
+      "meeting_id": "fomc-2027-01-27",
+      "source": "kalshi",
+      "captured_at": "2026-12-26T08:00:00Z",
+      "p_cut": 0.45,
+      "p_hold": 0.49,
+      "p_raise": 0.06,
+      "raw_probability_sum": 1.0,
+      "coverage_status": "complete",
+      "archive_batch_id": "kalshi-20261220T000000Z-fx000001"
+    },
+    {
+      "snapshot_id": "kalshi-fomc-2027-01-27-20261226T110000Z",
+      "meeting_id": "fomc-2027-01-27",
+      "source": "kalshi",
+      "captured_at": "2026-12-26T11:00:00Z",
+      "p_cut": 0.47,
+      "p_hold": 0.47,
+      "p_raise": 0.06,
+      "raw_probability_sum": 1.0,
+      "coverage_status": "complete",
+      "archive_batch_id": "kalshi-20261220T000000Z-fx000001"
+    }
+  ]
+}

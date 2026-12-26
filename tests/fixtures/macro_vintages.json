@@ -1,0 +1,1135 @@
+{
+  "metadata": {
+    "synthetic": true,
+    "description": "Deterministic point-in-time macro vintage observations including intentional post-cutoff revisions for future-leak tests.",
+    "schema_version": "1.0.0",
+    "revision_test_pairs": [
+      {
+        "series_id": "CPI_YOY",
+        "reference_date": "2024-08-01",
+        "cutoff": "2024-09-17T18:00:00Z",
+        "expected_value_at_cutoff": 2.5,
+        "revised_value_after_cutoff": 2.6
+      },
+      {
+        "series_id": "UNRATE",
+        "reference_date": "2024-08-01",
+        "cutoff": "2024-09-17T18:00:00Z",
+        "expected_value_at_cutoff": 4.2,
+        "revised_value_after_cutoff": 4.1
+      }
+    ]
+  },
+  "observations": [
+    {
+      "observation_id": "CORE_PCE_YOY:2022-12-01:2023-01-12T13:30:00Z",
+      "series_id": "CORE_PCE_YOY",
+      "category": "inflation",
+      "reference_date": "2022-12-01",
+      "published_at": "2023-01-12T13:30:00Z",
+      "value": 4.6,
+      "source": "macro_pce",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CORE_PCE_YOY:2023-01-01:2023-02-14T13:30:00Z",
+      "series_id": "CORE_PCE_YOY",
+      "category": "inflation",
+      "reference_date": "2023-01-01",
+      "published_at": "2023-02-14T13:30:00Z",
+      "value": 4.7,
+      "source": "macro_pce",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CORE_PCE_YOY:2023-02-01:2023-03-14T12:30:00Z",
+      "series_id": "CORE_PCE_YOY",
+      "category": "inflation",
+      "reference_date": "2023-02-01",
+      "published_at": "2023-03-14T12:30:00Z",
+      "value": 4.6,
+      "source": "macro_pce",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CORE_PCE_YOY:2023-03-01:2023-04-12T12:30:00Z",
+      "series_id": "CORE_PCE_YOY",
+      "category": "inflation",
+      "reference_date": "2023-03-01",
+      "published_at": "2023-04-12T12:30:00Z",
+      "value": 4.6,
+      "source": "macro_pce",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CORE_PCE_YOY:2023-04-01:2023-05-10T12:30:00Z",
+      "series_id": "CORE_PCE_YOY",
+      "category": "inflation",
+      "reference_date": "2023-04-01",
+      "published_at": "2023-05-10T12:30:00Z",
+      "value": 4.7,
+      "source": "macro_pce",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CORE_PCE_YOY:2023-05-01:2023-06-13T12:30:00Z",
+      "series_id": "CORE_PCE_YOY",
+      "category": "inflation",
+      "reference_date": "2023-05-01",
+      "published_at": "2023-06-13T12:30:00Z",
+      "value": 4.6,
+      "source": "macro_pce",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CORE_PCE_YOY:2023-05-01:2023-09-29T12:30:00Z",
+      "series_id": "CORE_PCE_YOY",
+      "category": "inflation",
+      "reference_date": "2023-05-01",
+      "published_at": "2023-09-29T12:30:00Z",
+      "value": 4.4,
+      "source": "macro_pce",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CORE_PCE_YOY:2023-06-01:2023-07-12T12:30:00Z",
+      "series_id": "CORE_PCE_YOY",
+      "category": "inflation",
+      "reference_date": "2023-06-01",
+      "published_at": "2023-07-12T12:30:00Z",
+      "value": 4.1,
+      "source": "macro_pce",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CORE_PCE_YOY:2023-07-01:2023-08-10T12:30:00Z",
+      "series_id": "CORE_PCE_YOY",
+      "category": "inflation",
+      "reference_date": "2023-07-01",
+      "published_at": "2023-08-10T12:30:00Z",
+      "value": 4.2,
+      "source": "macro_pce",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CORE_PCE_YOY:2023-08-01:2023-09-13T12:30:00Z",
+      "series_id": "CORE_PCE_YOY",
+      "category": "inflation",
+      "reference_date": "2023-08-01",
+      "published_at": "2023-09-13T12:30:00Z",
+      "value": 3.8,
+      "source": "macro_pce",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CORE_PCE_YOY:2023-09-01:2023-10-12T12:30:00Z",
+      "series_id": "CORE_PCE_YOY",
+      "category": "inflation",
+      "reference_date": "2023-09-01",
+      "published_at": "2023-10-12T12:30:00Z",
+      "value": 3.7,
+      "source": "macro_pce",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CORE_PCE_YOY:2023-10-01:2023-11-14T13:30:00Z",
+      "series_id": "CORE_PCE_YOY",
+      "category": "inflation",
+      "reference_date": "2023-10-01",
+      "published_at": "2023-11-14T13:30:00Z",
+      "value": 3.4,
+      "source": "macro_pce",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CORE_PCE_YOY:2023-11-01:2023-12-12T13:30:00Z",
+      "series_id": "CORE_PCE_YOY",
+      "category": "inflation",
+      "reference_date": "2023-11-01",
+      "published_at": "2023-12-12T13:30:00Z",
+      "value": 3.2,
+      "source": "macro_pce",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CORE_PCE_YOY:2023-12-01:2024-01-11T13:30:00Z",
+      "series_id": "CORE_PCE_YOY",
+      "category": "inflation",
+      "reference_date": "2023-12-01",
+      "published_at": "2024-01-11T13:30:00Z",
+      "value": 2.9,
+      "source": "macro_pce",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CORE_PCE_YOY:2024-01-01:2024-02-13T13:30:00Z",
+      "series_id": "CORE_PCE_YOY",
+      "category": "inflation",
+      "reference_date": "2024-01-01",
+      "published_at": "2024-02-13T13:30:00Z",
+      "value": 2.9,
+      "source": "macro_pce",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CORE_PCE_YOY:2024-02-01:2024-03-12T12:30:00Z",
+      "series_id": "CORE_PCE_YOY",
+      "category": "inflation",
+      "reference_date": "2024-02-01",
+      "published_at": "2024-03-12T12:30:00Z",
+      "value": 2.8,
+      "source": "macro_pce",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CORE_PCE_YOY:2024-03-01:2024-04-10T12:30:00Z",
+      "series_id": "CORE_PCE_YOY",
+      "category": "inflation",
+      "reference_date": "2024-03-01",
+      "published_at": "2024-04-10T12:30:00Z",
+      "value": 2.8,
+      "source": "macro_pce",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CORE_PCE_YOY:2024-04-01:2024-05-15T12:30:00Z",
+      "series_id": "CORE_PCE_YOY",
+      "category": "inflation",
+      "reference_date": "2024-04-01",
+      "published_at": "2024-05-15T12:30:00Z",
+      "value": 2.8,
+      "source": "macro_pce",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CORE_PCE_YOY:2024-05-01:2024-06-12T12:30:00Z",
+      "series_id": "CORE_PCE_YOY",
+      "category": "inflation",
+      "reference_date": "2024-05-01",
+      "published_at": "2024-06-12T12:30:00Z",
+      "value": 2.6,
+      "source": "macro_pce",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CORE_PCE_YOY:2024-06-01:2024-07-11T12:30:00Z",
+      "series_id": "CORE_PCE_YOY",
+      "category": "inflation",
+      "reference_date": "2024-06-01",
+      "published_at": "2024-07-11T12:30:00Z",
+      "value": 2.6,
+      "source": "macro_pce",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CORE_PCE_YOY:2024-07-01:2024-08-14T12:30:00Z",
+      "series_id": "CORE_PCE_YOY",
+      "category": "inflation",
+      "reference_date": "2024-07-01",
+      "published_at": "2024-08-14T12:30:00Z",
+      "value": 2.6,
+      "source": "macro_pce",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CORE_PCE_YOY:2024-08-01:2024-09-11T12:30:00Z",
+      "series_id": "CORE_PCE_YOY",
+      "category": "inflation",
+      "reference_date": "2024-08-01",
+      "published_at": "2024-09-11T12:30:00Z",
+      "value": 2.7,
+      "source": "macro_pce",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CORE_PCE_YOY:2024-09-01:2024-10-10T12:30:00Z",
+      "series_id": "CORE_PCE_YOY",
+      "category": "inflation",
+      "reference_date": "2024-09-01",
+      "published_at": "2024-10-10T12:30:00Z",
+      "value": 2.7,
+      "source": "macro_pce",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CORE_PCE_YOY:2024-10-01:2024-11-13T13:30:00Z",
+      "series_id": "CORE_PCE_YOY",
+      "category": "inflation",
+      "reference_date": "2024-10-01",
+      "published_at": "2024-11-13T13:30:00Z",
+      "value": 2.8,
+      "source": "macro_pce",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CORE_PCE_YOY:2024-11-01:2024-12-11T13:30:00Z",
+      "series_id": "CORE_PCE_YOY",
+      "category": "inflation",
+      "reference_date": "2024-11-01",
+      "published_at": "2024-12-11T13:30:00Z",
+      "value": 2.8,
+      "source": "macro_pce",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CORE_PCE_YOY:2026-09-01:2026-10-14T12:30:00Z",
+      "series_id": "CORE_PCE_YOY",
+      "category": "inflation",
+      "reference_date": "2026-09-01",
+      "published_at": "2026-10-14T12:30:00Z",
+      "value": 2.5,
+      "source": "macro_pce",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CORE_PCE_YOY:2026-10-01:2026-11-12T13:30:00Z",
+      "series_id": "CORE_PCE_YOY",
+      "category": "inflation",
+      "reference_date": "2026-10-01",
+      "published_at": "2026-11-12T13:30:00Z",
+      "value": 2.4,
+      "source": "macro_pce",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CORE_PCE_YOY:2026-11-01:2026-12-10T13:30:00Z",
+      "series_id": "CORE_PCE_YOY",
+      "category": "inflation",
+      "reference_date": "2026-11-01",
+      "published_at": "2026-12-10T13:30:00Z",
+      "value": 2.4,
+      "source": "macro_pce",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CPI_YOY:2022-12-01:2023-01-12T13:30:00Z",
+      "series_id": "CPI_YOY",
+      "category": "inflation",
+      "reference_date": "2022-12-01",
+      "published_at": "2023-01-12T13:30:00Z",
+      "value": 6.5,
+      "source": "macro_cpi",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CPI_YOY:2023-01-01:2023-02-14T13:30:00Z",
+      "series_id": "CPI_YOY",
+      "category": "inflation",
+      "reference_date": "2023-01-01",
+      "published_at": "2023-02-14T13:30:00Z",
+      "value": 6.4,
+      "source": "macro_cpi",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CPI_YOY:2023-02-01:2023-03-14T12:30:00Z",
+      "series_id": "CPI_YOY",
+      "category": "inflation",
+      "reference_date": "2023-02-01",
+      "published_at": "2023-03-14T12:30:00Z",
+      "value": 6.0,
+      "source": "macro_cpi",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CPI_YOY:2023-03-01:2023-04-12T12:30:00Z",
+      "series_id": "CPI_YOY",
+      "category": "inflation",
+      "reference_date": "2023-03-01",
+      "published_at": "2023-04-12T12:30:00Z",
+      "value": 5.0,
+      "source": "macro_cpi",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CPI_YOY:2023-04-01:2023-05-10T12:30:00Z",
+      "series_id": "CPI_YOY",
+      "category": "inflation",
+      "reference_date": "2023-04-01",
+      "published_at": "2023-05-10T12:30:00Z",
+      "value": 4.9,
+      "source": "macro_cpi",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CPI_YOY:2023-05-01:2023-06-13T12:30:00Z",
+      "series_id": "CPI_YOY",
+      "category": "inflation",
+      "reference_date": "2023-05-01",
+      "published_at": "2023-06-13T12:30:00Z",
+      "value": 4.0,
+      "source": "macro_cpi",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CPI_YOY:2023-06-01:2023-07-12T12:30:00Z",
+      "series_id": "CPI_YOY",
+      "category": "inflation",
+      "reference_date": "2023-06-01",
+      "published_at": "2023-07-12T12:30:00Z",
+      "value": 3.0,
+      "source": "macro_cpi",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CPI_YOY:2023-07-01:2023-08-10T12:30:00Z",
+      "series_id": "CPI_YOY",
+      "category": "inflation",
+      "reference_date": "2023-07-01",
+      "published_at": "2023-08-10T12:30:00Z",
+      "value": 3.2,
+      "source": "macro_cpi",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CPI_YOY:2023-08-01:2023-09-13T12:30:00Z",
+      "series_id": "CPI_YOY",
+      "category": "inflation",
+      "reference_date": "2023-08-01",
+      "published_at": "2023-09-13T12:30:00Z",
+      "value": 3.7,
+      "source": "macro_cpi",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CPI_YOY:2023-09-01:2023-10-12T12:30:00Z",
+      "series_id": "CPI_YOY",
+      "category": "inflation",
+      "reference_date": "2023-09-01",
+      "published_at": "2023-10-12T12:30:00Z",
+      "value": 3.7,
+      "source": "macro_cpi",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CPI_YOY:2023-10-01:2023-11-14T13:30:00Z",
+      "series_id": "CPI_YOY",
+      "category": "inflation",
+      "reference_date": "2023-10-01",
+      "published_at": "2023-11-14T13:30:00Z",
+      "value": 3.2,
+      "source": "macro_cpi",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CPI_YOY:2023-11-01:2023-12-12T13:30:00Z",
+      "series_id": "CPI_YOY",
+      "category": "inflation",
+      "reference_date": "2023-11-01",
+      "published_at": "2023-12-12T13:30:00Z",
+      "value": 3.1,
+      "source": "macro_cpi",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CPI_YOY:2023-12-01:2024-01-11T13:30:00Z",
+      "series_id": "CPI_YOY",
+      "category": "inflation",
+      "reference_date": "2023-12-01",
+      "published_at": "2024-01-11T13:30:00Z",
+      "value": 3.4,
+      "source": "macro_cpi",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CPI_YOY:2024-01-01:2024-02-13T13:30:00Z",
+      "series_id": "CPI_YOY",
+      "category": "inflation",
+      "reference_date": "2024-01-01",
+      "published_at": "2024-02-13T13:30:00Z",
+      "value": 3.1,
+      "source": "macro_cpi",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CPI_YOY:2024-02-01:2024-03-12T12:30:00Z",
+      "series_id": "CPI_YOY",
+      "category": "inflation",
+      "reference_date": "2024-02-01",
+      "published_at": "2024-03-12T12:30:00Z",
+      "value": 3.2,
+      "source": "macro_cpi",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CPI_YOY:2024-03-01:2024-04-10T12:30:00Z",
+      "series_id": "CPI_YOY",
+      "category": "inflation",
+      "reference_date": "2024-03-01",
+      "published_at": "2024-04-10T12:30:00Z",
+      "value": 3.5,
+      "source": "macro_cpi",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CPI_YOY:2024-04-01:2024-05-15T12:30:00Z",
+      "series_id": "CPI_YOY",
+      "category": "inflation",
+      "reference_date": "2024-04-01",
+      "published_at": "2024-05-15T12:30:00Z",
+      "value": 3.4,
+      "source": "macro_cpi",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CPI_YOY:2024-05-01:2024-06-12T12:30:00Z",
+      "series_id": "CPI_YOY",
+      "category": "inflation",
+      "reference_date": "2024-05-01",
+      "published_at": "2024-06-12T12:30:00Z",
+      "value": 3.3,
+      "source": "macro_cpi",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CPI_YOY:2024-06-01:2024-07-11T12:30:00Z",
+      "series_id": "CPI_YOY",
+      "category": "inflation",
+      "reference_date": "2024-06-01",
+      "published_at": "2024-07-11T12:30:00Z",
+      "value": 3.0,
+      "source": "macro_cpi",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CPI_YOY:2024-07-01:2024-08-14T12:30:00Z",
+      "series_id": "CPI_YOY",
+      "category": "inflation",
+      "reference_date": "2024-07-01",
+      "published_at": "2024-08-14T12:30:00Z",
+      "value": 2.9,
+      "source": "macro_cpi",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CPI_YOY:2024-08-01:2024-09-11T12:30:00Z",
+      "series_id": "CPI_YOY",
+      "category": "inflation",
+      "reference_date": "2024-08-01",
+      "published_at": "2024-09-11T12:30:00Z",
+      "value": 2.5,
+      "source": "macro_cpi",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CPI_YOY:2024-08-01:2024-10-10T12:30:00Z",
+      "series_id": "CPI_YOY",
+      "category": "inflation",
+      "reference_date": "2024-08-01",
+      "published_at": "2024-10-10T12:30:00Z",
+      "value": 2.6,
+      "source": "macro_cpi",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CPI_YOY:2024-09-01:2024-10-10T12:30:00Z",
+      "series_id": "CPI_YOY",
+      "category": "inflation",
+      "reference_date": "2024-09-01",
+      "published_at": "2024-10-10T12:30:00Z",
+      "value": 2.4,
+      "source": "macro_cpi",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CPI_YOY:2024-10-01:2024-11-13T13:30:00Z",
+      "series_id": "CPI_YOY",
+      "category": "inflation",
+      "reference_date": "2024-10-01",
+      "published_at": "2024-11-13T13:30:00Z",
+      "value": 2.6,
+      "source": "macro_cpi",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CPI_YOY:2024-11-01:2024-12-11T13:30:00Z",
+      "series_id": "CPI_YOY",
+      "category": "inflation",
+      "reference_date": "2024-11-01",
+      "published_at": "2024-12-11T13:30:00Z",
+      "value": 2.7,
+      "source": "macro_cpi",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CPI_YOY:2026-09-01:2026-10-14T12:30:00Z",
+      "series_id": "CPI_YOY",
+      "category": "inflation",
+      "reference_date": "2026-09-01",
+      "published_at": "2026-10-14T12:30:00Z",
+      "value": 2.6,
+      "source": "macro_cpi",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CPI_YOY:2026-10-01:2026-11-12T13:30:00Z",
+      "series_id": "CPI_YOY",
+      "category": "inflation",
+      "reference_date": "2026-10-01",
+      "published_at": "2026-11-12T13:30:00Z",
+      "value": 2.5,
+      "source": "macro_cpi",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "CPI_YOY:2026-11-01:2026-12-10T13:30:00Z",
+      "series_id": "CPI_YOY",
+      "category": "inflation",
+      "reference_date": "2026-11-01",
+      "published_at": "2026-12-10T13:30:00Z",
+      "value": 2.4,
+      "source": "macro_cpi",
+      "archive_batch_id": "macro_cpi-20261220T000000Z-fx000003"
+    },
+    {
+      "observation_id": "EFFR:2022-12-01:2023-01-12T13:30:00Z",
+      "series_id": "EFFR",
+      "category": "policy_rate",
+      "reference_date": "2022-12-01",
+      "published_at": "2023-01-12T13:30:00Z",
+      "value": 4.33,
+      "source": "treasury_yields",
+      "archive_batch_id": "treasury_yields-20261220T000000Z-fx000002"
+    },
+    {
+      "observation_id": "EFFR:2023-01-01:2023-02-14T13:30:00Z",
+      "series_id": "EFFR",
+      "category": "policy_rate",
+      "reference_date": "2023-01-01",
+      "published_at": "2023-02-14T13:30:00Z",
+      "value": 4.58,
+      "source": "treasury_yields",
+      "archive_batch_id": "treasury_yields-20261220T000000Z-fx000002"
+    },
+    {
+      "observation_id": "EFFR:2023-02-01:2023-03-14T12:30:00Z",
+      "series_id": "EFFR",
+      "category": "policy_rate",
+      "reference_date": "2023-02-01",
+      "published_at": "2023-03-14T12:30:00Z",
+      "value": 4.57,
+      "source": "treasury_yields",
+      "archive_batch_id": "treasury_yields-20261220T000000Z-fx000002"
+    },
+    {
+      "observation_id": "EFFR:2023-03-01:2023-04-12T12:30:00Z",
+      "series_id": "EFFR",
+      "category": "policy_rate",
+      "reference_date": "2023-03-01",
+      "published_at": "2023-04-12T12:30:00Z",
+      "value": 4.83,
+      "source": "treasury_yields",
+      "archive_batch_id": "treasury_yields-20261220T000000Z-fx000002"
+    },
+    {
+      "observation_id": "EFFR:2023-04-01:2023-05-10T12:30:00Z",
+      "series_id": "EFFR",
+      "category": "policy_rate",
+      "reference_date": "2023-04-01",
+      "published_at": "2023-05-10T12:30:00Z",
+      "value": 4.83,
+      "source": "treasury_yields",
+      "archive_batch_id": "treasury_yields-20261220T000000Z-fx000002"
+    },
+    {
+      "observation_id": "EFFR:2023-05-01:2023-06-13T12:30:00Z",
+      "series_id": "EFFR",
+      "category": "policy_rate",
+      "reference_date": "2023-05-01",
+      "published_at": "2023-06-13T12:30:00Z",
+      "value": 5.08,
+      "source": "treasury_yields",
+      "archive_batch_id": "treasury_yields-20261220T000000Z-fx000002"
+    },
+    {
+      "observation_id": "EFFR:2023-06-01:2023-07-12T12:30:00Z",
+      "series_id": "EFFR",
+      "category": "policy_rate",
+      "reference_date": "2023-06-01",
+      "published_at": "2023-07-12T12:30:00Z",
+      "value": 5.08,
+      "source": "treasury_yields",
+      "archive_batch_id": "treasury_yields-20261220T000000Z-fx000002"
+    },
+    {
+      "observation_id": "EFFR:2023-07-01:2023-08-10T12:30:00Z",
+      "series_id": "EFFR",
+      "category": "policy_rate",
+      "reference_date": "2023-07-01",
+      "published_at": "2023-08-10T12:30:00Z",
+      "value": 5.12,
+      "source": "treasury_yields",
+      "archive_batch_id": "treasury_yields-20261220T000000Z-fx000002"
+    },
+    {
+      "observation_id": "EFFR:2023-08-01:2023-09-13T12:30:00Z",
+      "series_id": "EFFR",
+      "category": "policy_rate",
+      "reference_date": "2023-08-01",
+      "published_at": "2023-09-13T12:30:00Z",
+      "value": 5.33,
+      "source": "treasury_yields",
+      "archive_batch_id": "treasury_yields-20261220T000000Z-fx000002"
+    },
+    {
+      "observation_id": "EFFR:2023-09-01:2023-10-12T12:30:00Z",
+      "series_id": "EFFR",
+      "category": "policy_rate",
+      "reference_date": "2023-09-01",
+      "published_at": "2023-10-12T12:30:00Z",
+      "value": 5.33,
+      "source": "treasury_yields",
+      "archive_batch_id": "treasury_yields-20261220T000000Z-fx000002"
+    },
+    {
+      "observation_id": "EFFR:2023-10-01:2023-11-14T13:30:00Z",
+      "series_id": "EFFR",
+      "category": "policy_rate",
+      "reference_date": "2023-10-01",
+      "published_at": "2023-11-14T13:30:00Z",
+      "value": 5.33,
+      "source": "treasury_yields",
+      "archive_batch_id": "treasury_yields-20261220T000000Z-fx000002"
+    },
+    {
+      "observation_id": "EFFR:2023-11-01:2023-12-12T13:30:00Z",
+      "series_id": "EFFR",
+      "category": "policy_rate",
+      "reference_date": "2023-11-01",
+      "published_at": "2023-12-12T13:30:00Z",
+      "value": 5.33,
+      "source": "treasury_yields",
+      "archive_batch_id": "treasury_yields-20261220T000000Z-fx000002"
+    },
+    {
+      "observation_id": "EFFR:2023-12-01:2024-01-11T13:30:00Z",
+      "series_id": "EFFR",
+      "category": "policy_rate",
+      "reference_date": "2023-12-01",
+      "published_at": "2024-01-11T13:30:00Z",
+      "value": 5.33,
+      "source": "treasury_yields",
+      "archive_batch_id": "treasury_yields-20261220T000000Z-fx000002"
+    },
+    {
+      "observation_id": "EFFR:2024-01-01:2024-02-13T13:30:00Z",
+      "series_id": "EFFR",
+      "category": "policy_rate",
+      "reference_date": "2024-01-01",
+      "published_at": "2024-02-13T13:30:00Z",
+      "value": 5.33,
+      "source": "treasury_yields",
+      "archive_batch_id": "treasury_yields-20261220T000000Z-fx000002"
+    },
+    {
+      "observation_id": "EFFR:2024-02-01:2024-03-12T12:30:00Z",
+      "series_id": "EFFR",
+      "category": "policy_rate",
+      "reference_date": "2024-02-01",
+      "published_at": "2024-03-12T12:30:00Z",
+      "value": 5.33,
+      "source": "treasury_yields",
+      "archive_batch_id": "treasury_yields-20261220T000000Z-fx000002"
+    },
+    {
+      "observation_id": "EFFR:2024-03-01:2024-04-10T12:30:00Z",
+      "series_id": "EFFR",
+      "category": "policy_rate",
+      "reference_date": "2024-03-01",
+      "published_at": "2024-04-10T12:30:00Z",
+      "value": 5.33,
+      "source": "treasury_yields",
+      "archive_batch_id": "treasury_yields-20261220T000000Z-fx000002"
+    },
+    {
+      "observation_id": "EFFR:2024-04-01:2024-05-15T12:30:00Z",
+      "series_id": "EFFR",
+      "category": "policy_rate",
+      "reference_date": "2024-04-01",
+      "published_at": "2024-05-15T12:30:00Z",
+      "value": 5.33,
+      "source": "treasury_yields",
+      "archive_batch_id": "treasury_yields-20261220T000000Z-fx000002"
+    },
+    {
+      "observation_id": "EFFR:2024-05-01:2024-06-12T12:30:00Z",
+      "series_id": "EFFR",
+      "category": "policy_rate",
+      "reference_date": "2024-05-01",
+      "published_at": "2024-06-12T12:30:00Z",
+      "value": 5.33,
+      "source": "treasury_yields",
+      "archive_batch_id": "treasury_yields-20261220T000000Z-fx000002"
+    },
+    {
+      "observation_id": "EFFR:2024-06-01:2024-07-11T12:30:00Z",
+      "series_id": "EFFR",
+      "category": "policy_rate",
+      "reference_date": "2024-06-01",
+      "published_at": "2024-07-11T12:30:00Z",
+      "value": 5.33,
+      "source": "treasury_yields",
+      "archive_batch_id": "treasury_yields-20261220T000000Z-fx000002"
+    },
+    {
+      "observation_id": "EFFR:2024-07-01:2024-08-14T12:30:00Z",
+      "series_id": "EFFR",
+      "category": "policy_rate",
+      "reference_date": "2024-07-01",
+      "published_at": "2024-08-14T12:30:00Z",
+      "value": 5.33,
+      "source": "treasury_yields",
+      "archive_batch_id": "treasury_yields-20261220T000000Z-fx000002"
+    },
+    {
+      "observation_id": "EFFR:2024-08-01:2024-09-11T12:30:00Z",
+      "series_id": "EFFR",
+      "category": "policy_rate",
+      "reference_date": "2024-08-01",
+      "published_at": "2024-09-11T12:30:00Z",
+      "value": 5.33,
+      "source": "treasury_yields",
+      "archive_batch_id": "treasury_yields-20261220T000000Z-fx000002"
+    },
+    {
+      "observation_id": "EFFR:2024-09-01:2024-10-10T12:30:00Z",
+      "series_id": "EFFR",
+      "category": "policy_rate",
+      "reference_date": "2024-09-01",
+      "published_at": "2024-10-10T12:30:00Z",
+      "value": 4.83,
+      "source": "treasury_yields",
+      "archive_batch_id": "treasury_yields-20261220T000000Z-fx000002"
+    },
+    {
+      "observation_id": "EFFR:2024-10-01:2024-11-13T13:30:00Z",
+      "series_id": "EFFR",
+      "category": "policy_rate",
+      "reference_date": "2024-10-01",
+      "published_at": "2024-11-13T13:30:00Z",
+      "value": 4.83,
+      "source": "treasury_yields",
+      "archive_batch_id": "treasury_yields-20261220T000000Z-fx000002"
+    },
+    {
+      "observation_id": "EFFR:2024-11-01:2024-12-11T13:30:00Z",
+      "series_id": "EFFR",
+      "category": "policy_rate",
+      "reference_date": "2024-11-01",
+      "published_at": "2024-12-11T13:30:00Z",
+      "value": 4.58,
+      "source": "treasury_yields",
+      "archive_batch_id": "treasury_yields-20261220T000000Z-fx000002"
+    },
+    {
+      "observation_id": "EFFR:2026-09-01:2026-10-14T12:30:00Z",
+      "series_id": "EFFR",
+      "category": "policy_rate",
+      "reference_date": "2026-09-01",
+      "published_at": "2026-10-14T12:30:00Z",
+      "value": 4.33,
+      "source": "treasury_yields",
+      "archive_batch_id": "treasury_yields-20261220T000000Z-fx000002"
+    },
+    {
+      "observation_id": "EFFR:2026-10-01:2026-11-12T13:30:00Z",
+      "series_id": "EFFR",
+      "category": "policy_rate",
+      "reference_date": "2026-10-01",
+      "published_at": "2026-11-12T13:30:00Z",
+      "value": 4.33,
+      "source": "treasury_yields",
+      "archive_batch_id": "treasury_yields-20261220T000000Z-fx000002"
+    },
+    {
+      "observation_id": "EFFR:2026-11-01:2026-12-10T13:30:00Z",
+      "series_id": "EFFR",
+      "category": "policy_rate",
+      "reference_date": "2026-11-01",
+      "published_at": "2026-12-10T13:30:00Z",
+      "value": 4.33,
+      "source": "treasury_yields",
+      "archive_batch_id": "treasury_yields-20261220T000000Z-fx000002"
+    },
+    {
+      "observation_id": "UNRATE:2022-12-01:2023-01-12T13:30:00Z",
+      "series_id": "UNRATE",
+      "category": "employment",
+      "reference_date": "2022-12-01",
+      "published_at": "2023-01-12T13:30:00Z",
+      "value": 3.5,
+      "source": "macro_jobs",
+      "archive_batch_id": "macro_jobs-20261220T000000Z-fx000004"
+    },
+    {
+      "observation_id": "UNRATE:2023-01-01:2023-02-14T13:30:00Z",
+      "series_id": "UNRATE",
+      "category": "employment",
+      "reference_date": "2023-01-01",
+      "published_at": "2023-02-14T13:30:00Z",
+      "value": 3.4,
+      "source": "macro_jobs",
+      "archive_batch_id": "macro_jobs-20261220T000000Z-fx000004"
+    },
+    {
+      "observation_id": "UNRATE:2023-02-01:2023-03-14T12:30:00Z",
+      "series_id": "UNRATE",
+      "category": "employment",
+      "reference_date": "2023-02-01",
+      "published_at": "2023-03-14T12:30:00Z",
+      "value": 3.6,
+      "source": "macro_jobs",
+      "archive_batch_id": "macro_jobs-20261220T000000Z-fx000004"
+    },
+    {
+      "observation_id": "UNRATE:2023-03-01:2023-04-12T12:30:00Z",
+      "series_id": "UNRATE",
+      "category": "employment",
+      "reference_date": "2023-03-01",
+      "published_at": "2023-04-12T12:30:00Z",
+      "value": 3.5,
+      "source": "macro_jobs",
+      "archive_batch_id": "macro_jobs-20261220T000000Z-fx000004"
+    },
+    {
+      "observation_id": "UNRATE:2023-04-01:2023-05-10T12:30:00Z",
+      "series_id": "UNRATE",
+      "category": "employment",
+      "reference_date": "2023-04-01",
+      "published_at": "2023-05-10T12:30:00Z",
+      "value": 3.4,
+      "source": "macro_jobs",
+      "archive_batch_id": "macro_jobs-20261220T000000Z-fx000004"
+    },
+    {
+      "observation_id": "UNRATE:2023-05-01:2023-06-13T12:30:00Z",
+      "series_id": "UNRATE",
+      "category": "employment",
+      "reference_date": "2023-05-01",
+      "published_at": "2023-06-13T12:30:00Z",
+      "value": 3.7,
+      "source": "macro_jobs",
+      "archive_batch_id": "macro_jobs-20261220T000000Z-fx000004"
+    },
+    {
+      "observation_id": "UNRATE:2023-06-01:2023-07-12T12:30:00Z",
+      "series_id": "UNRATE",
+      "category": "employment",
+      "reference_date": "2023-06-01",
+      "published_at": "2023-07-12T12:30:00Z",
+      "value": 3.6,
+      "source": "macro_jobs",
+      "archive_batch_id": "macro_jobs-20261220T000000Z-fx000004"
+    },
+    {
+      "observation_id": "UNRATE:2023-07-01:2023-08-10T12:30:00Z",
+      "series_id": "UNRATE",
+      "category": "employment",
+      "reference_date": "2023-07-01",
+      "published_at": "2023-08-10T12:30:00Z",
+      "value": 3.5,
+      "source": "macro_jobs",
+      "archive_batch_id": "macro_jobs-20261220T000000Z-fx000004"
+    },
+    {
+      "observation_id": "UNRATE:2023-08-01:2023-09-13T12:30:00Z",
+      "series_id": "UNRATE",
+      "category": "employment",
+      "reference_date": "2023-08-01",
+      "published_at": "2023-09-13T12:30:00Z",
+      "value": 3.8,
+      "source": "macro_jobs",
+      "archive_batch_id": "macro_jobs-20261220T000000Z-fx000004"
+    },
+    {
+      "observation_id": "UNRATE:2023-09-01:2023-10-12T12:30:00Z",
+      "series_id": "UNRATE",
+      "category": "employment",
+      "reference_date": "2023-09-01",
+      "published_at": "2023-10-12T12:30:00Z",
+      "value": 3.8,
+      "source": "macro_jobs",
+      "archive_batch_id": "macro_jobs-20261220T000000Z-fx000004"
+    },
+    {
+      "observation_id": "UNRATE:2023-10-01:2023-11-14T13:30:00Z",
+      "series_id": "UNRATE",
+      "category": "employment",
+      "reference_date": "2023-10-01",
+      "published_at": "2023-11-14T13:30:00Z",
+      "value": 3.8,
+      "source": "macro_jobs",
+      "archive_batch_id": "macro_jobs-20261220T000000Z-fx000004"
+    },
+    {
+      "observation_id": "UNRATE:2023-11-01:2023-12-12T13:30:00Z",
+      "series_id": "UNRATE",
+      "category": "employment",
+      "reference_date": "2023-11-01",
+      "published_at": "2023-12-12T13:30:00Z",
+      "value": 3.7,
+      "source": "macro_jobs",
+      "archive_batch_id": "macro_jobs-20261220T000000Z-fx000004"
+    },
+    {
+      "observation_id": "UNRATE:2023-12-01:2024-01-11T13:30:00Z",
+      "series_id": "UNRATE",
+      "category": "employment",
+      "reference_date": "2023-12-01",
+      "published_at": "2024-01-11T13:30:00Z",
+      "value": 3.7,
+      "source": "macro_jobs",
+      "archive_batch_id": "macro_jobs-20261220T000000Z-fx000004"
+    },
+    {
+      "observation_id": "UNRATE:2024-01-01:2024-02-13T13:30:00Z",
+      "series_id": "UNRATE",
+      "category": "employment",
+      "reference_date": "2024-01-01",
+      "published_at": "2024-02-13T13:30:00Z",
+      "value": 3.7,
+      "source": "macro_jobs",
+      "archive_batch_id": "macro_jobs-20261220T000000Z-fx000004"
+    },
+    {
+      "observation_id": "UNRATE:2024-02-01:2024-03-12T12:30:00Z",
+      "series_id": "UNRATE",
+      "category": "employment",
+      "reference_date": "2024-02-01",
+      "published_at": "2024-03-12T12:30:00Z",
+      "value": 3.9,
+      "source": "macro_jobs",
+      "archive_batch_id": "macro_jobs-20261220T000000Z-fx000004"
+    },
+    {
+      "observation_id": "UNRATE:2024-03-01:2024-04-10T12:30:00Z",
+      "series_id": "UNRATE",
+      "category": "employment",
+      "reference_date": "2024-03-01",
+      "published_at": "2024-04-10T12:30:00Z",
+      "value": 3.8,
+      "source": "macro_jobs",
+      "archive_batch_id": "macro_jobs-20261220T000000Z-fx000004"
+    },
+    {
+      "observation_id": "UNRATE:2024-04-01:2024-05-15T12:30:00Z",
+      "series_id": "UNRATE",
+      "category": "employment",
+      "reference_date": "2024-04-01",
+      "published_at": "2024-05-15T12:30:00Z",
+      "value": 3.9,
+      "source": "macro_jobs",
+      "archive_batch_id": "macro_jobs-20261220T000000Z-fx000004"
+    },
+    {
+      "observation_id": "UNRATE:2024-05-01:2024-06-12T12:30:00Z",
+      "series_id": "UNRATE",
+      "category": "employment",
+      "reference_date": "2024-05-01",
+      "published_at": "2024-06-12T12:30:00Z",
+      "value": 4.0,
+      "source": "macro_jobs",
+      "archive_batch_id": "macro_jobs-20261220T000000Z-fx000004"
+    },
+    {
+      "observation_id": "UNRATE:2024-06-01:2024-07-11T12:30:00Z",
+      "series_id": "UNRATE",
+      "category": "employment",
+      "reference_date": "2024-06-01",
+      "published_at": "2024-07-11T12:30:00Z",
+      "value": 4.1,
+      "source": "macro_jobs",
+      "archive_batch_id": "macro_jobs-20261220T000000Z-fx000004"
+    },
+    {
+      "observation_id": "UNRATE:2024-07-01:2024-08-14T12:30:00Z",
+      "series_id": "UNRATE",
+      "category": "employment",
+      "reference_date": "2024-07-01",
+      "published_at": "2024-08-14T12:30:00Z",
+      "value": 4.3,
+      "source": "macro_jobs",
+      "archive_batch_id": "macro_jobs-20261220T000000Z-fx000004"
+    },
+    {
+      "observation_id": "UNRATE:2024-08-01:2024-09-11T12:30:00Z",
+      "series_id": "UNRATE",
+      "category": "employment",
+      "reference_date": "2024-08-01",
+      "published_at": "2024-09-11T12:30:00Z",
+      "value": 4.2,
+      "source": "macro_jobs",
+      "archive_batch_id": "macro_jobs-20261220T000000Z-fx000004"
+    },
+    {
+      "observation_id": "UNRATE:2024-08-01:2024-10-04T12:30:00Z",
+      "series_id": "UNRATE",
+      "category": "employment",
+      "reference_date": "2024-08-01",
+      "published_at": "2024-10-04T12:30:00Z",
+      "value": 4.1,
+      "source": "macro_jobs",
+      "archive_batch_id": "macro_jobs-20261220T000000Z-fx000004"
+    },
+    {
+      "observation_id": "UNRATE:2024-09-01:2024-10-10T12:30:00Z",
+      "series_id": "UNRATE",
+      "category": "employment",
+      "reference_date": "2024-09-01",
+      "published_at": "2024-10-10T12:30:00Z",
+      "value": 4.1,
+      "source": "macro_jobs",
+      "archive_batch_id": "macro_jobs-20261220T000000Z-fx000004"
+    },
+    {
+      "observation_id": "UNRATE:2024-10-01:2024-11-13T13:30:00Z",
+      "series_id": "UNRATE",
+      "category": "employment",
+      "reference_date": "2024-10-01",
+      "published_at": "2024-11-13T13:30:00Z",
+      "value": 4.1,
+      "source": "macro_jobs",
+      "archive_batch_id": "macro_jobs-20261220T000000Z-fx000004"
+    },
+    {
+      "observation_id": "UNRATE:2024-11-01:2024-12-11T13:30:00Z",
+      "series_id": "UNRATE",
+      "category": "employment",
+      "reference_date": "2024-11-01",
+      "published_at": "2024-12-11T13:30:00Z",
+      "value": 4.2,
+      "source": "macro_jobs",
+      "archive_batch_id": "macro_jobs-20261220T000000Z-fx000004"
+    },
+    {
+      "observation_id": "UNRATE:2026-09-01:2026-10-14T12:30:00Z",
+      "series_id": "UNRATE",
+      "category": "employment",
+      "reference_date": "2026-09-01",
+      "published_at": "2026-10-14T12:30:00Z",
+      "value": 4.2,
+      "source": "macro_jobs",
+      "archive_batch_id": "macro_jobs-20261220T000000Z-fx000004"
+    },
+    {
+      "observation_id": "UNRATE:2026-10-01:2026-11-12T13:30:00Z",
+      "series_id": "UNRATE",
+      "category": "employment",
+      "reference_date": "2026-10-01",
+      "published_at": "2026-11-12T13:30:00Z",
+      "value": 4.3,
+      "source": "macro_jobs",
+      "archive_batch_id": "macro_jobs-20261220T000000Z-fx000004"
+    },
+    {
+      "observation_id": "UNRATE:2026-11-01:2026-12-10T13:30:00Z",
+      "series_id": "UNRATE",
+      "category": "employment",
+      "reference_date": "2026-11-01",
+      "published_at": "2026-12-10T13:30:00Z",
+      "value": 4.3,
+      "source": "macro_jobs",
+      "archive_batch_id": "macro_jobs-20261220T000000Z-fx000004"
+    }
+  ]
+}
