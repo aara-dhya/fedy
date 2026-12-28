@@ -62,3 +62,5 @@ class Settings(BaseSettings):
 def get_settings() -> Settings:
     """Return a Settings instance populated from the current environment."""
     return Settings()
+
+# Dec 28
